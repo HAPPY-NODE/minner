@@ -40,11 +40,11 @@ apt-get install -y -qq build-essential gcc g++ make cmake git wget curl unzip ta
 # Step 3: Python & Pip
 echo -e "${YELLOW}[3/7] Python install...${NC}"
 apt-get install -y -qq python3 python3-pip python3-dev python3-venv python3-setuptools
-python3 -m pip install --upgrade pip --quiet
+python3 -m pip install --upgrade pip --break-system-packages --quiet
 
 # Step 4: Python Libraries
 echo -e "${YELLOW}[4/7] Python libraries install...${NC}"
-pip3 install --quiet requests psutil colorama tabulate cpuinfo websocket-client
+pip3 install --break-system-packages --quiet requests psutil colorama tabulate cpuinfo websocket-client
 
 # Step 5: System Utilities
 echo -e "${YELLOW}[5/7] System utilities install...${NC}"
