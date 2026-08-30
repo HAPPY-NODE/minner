@@ -28,6 +28,15 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
+# Step 0: Kill existing apt processes
+echo -e "${YELLOW}[*] Cleaning apt locks...${NC}"
+kill -9 4831 2>/dev/null || true
+rm -f /var/lib/dpkg/lock-frontend
+rm -f /var/lib/dpkg/lock
+rm -f /var/lib/apt/lists/lock
+rm -f /var/cache/apt/archives/lock
+dpkg --configure -a 2>/dev/null || true
+
 # Step 1: System Update
 echo -e "${YELLOW}[1/7] System update...${NC}"
 apt-get update -qq
